@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores para ti 🌻❤️</title>
+    <style>
+        /* Estilos generales para el fondo y la disposición */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec; /* Rosa claro de fondo */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; /* Evita barras de desplazamiento */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente estándar */
+        }
+
+        /* Contenedor principal de la animación */
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Ancho máximo para móviles */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Título "Te amo" */
+        .title {
+            color: #d81b60; /* Color rosa oscuro */
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0; /* Empieza invisible */
+            animation: fadeIn 2s forwards 4s; /* Aparece después de 4s */
+        }
+
+        /* Corazón hecho con flores */
+        .heart {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-bottom: 20px;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 100px;
+            height: 160px;
+            border-radius: 100px 100px 0 0;
+            background-color: transparent;
+            border: 5px solid #fbc02d; /* Girasoles representados por un borde amarillo */
+            box-shadow: 0 0 10px rgba(251, 192, 45, 0.7); /* Efecto de brillo */
+            transform-origin: 0 100%;
+            opacity: 0;
+            animation: heartAnim 3s forwards 1s; /* Animación del corazón */
+        }
+
+        .heart::before {
+            left: 100px;
+            transform: rotate(-45deg);
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+        }
+
+        /* Texto de la fecha */
+        .date {
+            color: #fbc02d;
+            font-size: 2rem;
+            font-weight: bold;
+            opacity: 0;
+            animation: fadeIn 2s forwards 3s; /* Aparece después de 3s */
+        }
+
+        /* Animación para aparecer gradualmente (Fade In) */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Animación para formar el corazón */
+        @keyframes heartAnim {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(45deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1) rotate(45deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(45deg);
+            }
+        }
+
+        /* Estilos para los gatitos laterales */
+        .kitty {
+            position: absolute;
+            bottom: 20px;
+            width: 80px;
+            height: auto;
+            opacity: 0;
+            animation: fadeIn 2s forwards 0.5s; /* Aparecen casi al principio */
+        }
+
+        .kitty-left {
+            left: 20px;
+        }
+
+        .kitty-right {
+            right: 20px;
+        }
+
+        /* Estilos para los montones de girasoles */
+        .sunflowers {
+            position: absolute;
+            bottom: 10px;
+            width: 70px;
+            height: auto;
+            opacity: 0;
+            animation: fadeIn 2s forwards 0.5s;
+        }
+
+        .sunflowers-left {
+            left: 80px;
+        }
+
+        .sunflowers-right {
+            right: 80px;
+        }
+
+        /* Ajustes para pantallas muy pequeñas */
+        @media (max-width: 400px) {
+            .title { font-size: 2.5rem; }
+            .date { font-size: 1.5rem; }
+            .heart { width: 150px; height: 150px; }
+            .heart::before, .heart::after { width: 75px; height: 120px; border-radius: 75px 75px 0 0; }
+            .heart::before { left: 75px; }
+            .kitty { width: 60px; }
+            .sunflowers { width: 50px; }
+            .sunflowers-left { left: 60px; }
+            .sunflowers-right { right: 60px; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://path_to_your_kitty_left_image.png" alt="Gatito izquierdo" class="kitty kitty-left">
+        <img src="https://path_to_your_sunflowers_left_image.png" alt="Girasoles izquierdos" class="sunflowers sunflowers-left">
+
+        <div class="title">Te amo</div>
+
+        <div class="heart"></div>
+
+        <div class="date">21 - MARZO</div>
+
+        <img src="https://path_to_your_kitty_right_image.png" alt="Gatito derecho" class="kitty kitty-right">
+        <img src="https://path_to_your_sunflowers_right_image.png" alt="Girasoles derechos" class="sunflowers sunflowers-right">
+    </div>
+</body>
+</html>
